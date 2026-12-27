@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leftover Legacy · your gloriously tacky holiday sidekick</title>
+<meta name="description" content="A holiday sidekick agent that rescues leftovers and remembers every thank-you you owe. Runs on a Fly.io Sprite, remembers everything in Box.">
+<meta name="theme-color" content="#0d3b2e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Bungee&family=Titan+One&family=Mountains+of+Christmas:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Mono:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<header class="hero knit">
+  <div class="hero-inner">
+    <div class="hero-badges">
+      <span class="pill">🎈 Runs on a Fly.io Sprite</span>
+      <span class="pill">📦 Remembers in your Box</span>
+      <span class="pill">⚡ Brains by Groq</span>
+    </div>
+    <h1 class="logo"><span class="l1">Leftover</span><span class="l2">Legacy</span></h1>
+    <p class="tagline">The holiday sidekick that rescues your leftovers, remembers every thank-you you owe, and wears its ugly sweater with pride.</p>
+    <button id="tackyBtn" class="tacky-btn" type="button" title="You were warned">🔔 Tackiness: <b id="tackyLvl">11</b></button>
+  </div>
+  <div class="tinsel" aria-hidden="true"></div>
+</header>
+
+<nav class="modes" role="tablist" aria-label="Mode">
+  <button class="mode-btn active" data-mode="fridge" role="tab" aria-selected="true"><span class="emoji">🍗</span><span><b>Fridge Mode</b><small>leftovers → dinner</small></span></button>
+  <button class="mode-btn" data-mode="gifts" role="tab" aria-selected="false"><span class="emoji">🎁</span><span><b>Gifts &amp; Gratitude</b><small>who gave what → thank-yous</small></span></button>
+</nav>
+
+<main class="layout">
+  <section class="stage">
+    <!-- FRIDGE MODE -->
+    <div class="mode-panel" id="panel-fridge">
+      <div class="fridge">
+        <div class="fridge-top">
+          <div class="fridge-brand">FROSTY-MATIC 3000™</div>
+          <div class="fridge-temp"><span class="dot"></span> 37°F · <span id="fridgeCount">0</span> leftovers</div>
+        </div>
+        <div class="fridge-handle" aria-hidden="true"></div>
+        <h2 class="section-title on-fridge">Use-this-first magnets</h2>
+        <div id="magnets" class="magnets"></div>
+      </div>
+    </div>
+
+    <!-- GIFTS MODE -->
+    <div class="mode-panel hidden" id="panel-gifts">
+      <div class="ledger">
+        <h2 class="section-title">The Gift Ledger <span class="script">(Santa's got nothing on us)</span></h2>
+        <div id="giftTags" class="gift-tags"></div>
+      </div>
+      <div class="nudges">
+        <h3 class="mini-title">🔔 Nice-List Nudges</h3>
+        <ul id="nudges"></ul>
+      </div>
+    </div>
+
+    <!-- COMPOSER -->
+    <form id="composer" class="composer" autocomplete="off">
+      <div class="chips" id="chips"></div>
+      <div class="composer-row">
+        <label class="photo-btn" title="Add a photo (fridge, gift, or receipt)">
+          📸<input id="photo" type="file" accept="image/*" capture="environment" hidden>
+        </label>
+        <textarea id="msg" rows="2" placeholder="Tell me what's in the fridge…" aria-label="Message"></textarea>
+        <button id="sendBtn" class="send-btn" type="submit"><span>Jingle it!</span> 🔔</button>
+      </div>
+      <div id="photoPreview" class="photo-preview hidden"><img alt=""><button type="button" id="photoClear" aria-label="Remove photo">✕</button><span>Photo attached: the vision elf will read it</span></div>
+    </form>
+
+    <!-- RESULTS -->
+    <div id="thinking" class="thinking hidden">
+      <div class="elf-run"><span>🧝</span><span>🧝‍♀️</span><span>🧝‍♂️</span></div>
+      <p id="thinkingText">The elves are rummaging through the crisper drawer…</p>
+    </div>
+
+    <div id="results" class="results">
+      <div id="replyBox" class="reply hidden">
+        <div class="mascot" aria-hidden="true">🎄</div>
+        <div class="bubble"><div class="bubble-name">Leftover Legacy says</div><div id="replyText"></div></div>
+      </div>
+      <div id="useFirst" class="use-first hidden"></div>
+      <div id="recipes" class="recipes"></div>
+      <div id="shopping" class="shopping hidden"></div>
+      <div id="drafts" class="drafts"></div>
+    </div>
+  </section>
+
+  <aside class="sidebar">
+    <div class="card workshop">
+      <h3 class="mini-title">🛠️ Elf Workshop Log</h3>
+      <p class="hint">Every tool the agent calls, live.</p>
+      <ol id="log" class="log"><li class="log-empty">The elves are on a cocoa break. Ask something!</li></ol>
+    </div>
+
+    <div class="card boxcard">
+      <div class="box-head">
+        <h3 class="mini-title">📦 Saved to your Box</h3>
+        <button id="refreshBox" class="tiny" type="button">↻</button>
+      </div>
+      <p class="hint">The agent's real memory: every file lives in <b>Box › Leftover Legacy</b>, reached through the Sprites Box connector. No token on the Sprite.</p>
+      <div id="receipts" class="receipts"></div>
+      <div id="boxTree" class="box-tree"><span class="hint">Peeking into Box…</span></div>
+    </div>
+
+    <div class="card memory">
+      <h3 class="mini-title">🧠 What I remember</h3>
+      <div id="memory"></div>
+    </div>
+
+    <button id="resetBtn" class="reset-btn" type="button">♻️ Reset demo fridge &amp; gifts</button>
+  </aside>
+</main>
+
+<footer class="foot">
+  <div class="arch">
+    <span class="node">🌐 You</span><span class="arrow">→</span>
+    <span class="node">🎈 Fly.io Sprite<br><small>Node agent · sleeps when idle</small></span><span class="arrow">→</span>
+    <span class="node">⚡ Groq<br><small>gpt-oss-120b + vision</small></span>
+    <span class="arrow">⇄</span>
+    <span class="node">🔌 Sprites connector gateway<br><small>sprite.internal</small></span><span class="arrow">→</span>
+    <span class="node">📦 Box<br><small>memory · logs · photos</small></span>
+  </div>
+  <p>Made for Fly.io Hack-mas 2026 · <a href="https://github.com/skymiller1509-blip/leftover-legacy" target="_blank" rel="noopener">source on GitHub</a> · no turkeys were wasted in the making of this app</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/app.js" type="module"></script>
+</body>
+</html>
