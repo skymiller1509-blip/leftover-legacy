@@ -4,6 +4,7 @@
 It runs on a [Fly.io Sprite](https://docs.fly.io/sprites/) and reaches Box through the **Sprites Box connector**, so the Sprite never holds a Box token.
 
 🔗 **Live demo:** https://leftover-legacy-canu5.sprites.app
+🎬 **Demo video (90 s):** https://youtu.be/1DkIZNZ0bAM
 🏁 Built for [Fly.io Hack-mas 2026](https://fly.io/hackmas)
 
 ![Leftover Legacy: fridge mode](docs/screenshot-fridge.png)
